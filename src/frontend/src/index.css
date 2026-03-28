@@ -1,0 +1,493 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* ─── Design tokens ──────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    --background: 0.07 0.03 290;
+    --foreground: 0.95 0.01 290;
+    --card: 0.1 0.04 290;
+    --card-foreground: 0.95 0.01 290;
+    --popover: 0.1 0.04 290;
+    --popover-foreground: 0.95 0.01 290;
+    --primary: 0.65 0.3 330;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.65 0.22 210;
+    --secondary-foreground: 0.98 0 0;
+    --muted: 0.15 0.05 290;
+    --muted-foreground: 0.6 0.06 290;
+    --accent: 0.55 0.3 295;
+    --accent-foreground: 0.98 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.22 0.07 290;
+    --input: 0.22 0.07 290;
+    --ring: 0.65 0.3 330;
+    --chart-1: 0.65 0.3 330;
+    --chart-2: 0.65 0.22 210;
+    --chart-3: 0.55 0.3 295;
+    --chart-4: 0.828 0.189 84;
+    --chart-5: 0.769 0.188 70;
+    --sidebar: 0.1 0.04 290;
+    --sidebar-foreground: 0.95 0.01 290;
+    --sidebar-primary: 0.65 0.3 330;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.15 0.05 290;
+    --sidebar-accent-foreground: 0.95 0.01 290;
+    --sidebar-border: 0.22 0.07 290;
+    --sidebar-ring: 0.65 0.3 330;
+
+    /* Neon palette */
+    --neon-pink: #ff4fd8;
+    --neon-purple: #b06fff;
+    --neon-blue: #35d7ff;
+    --neon-mid: #c800a4;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "BricolageGrotesque", "Poppins", sans-serif;
+    overflow-x: hidden;
+    background-color: #04020e;
+  }
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────────── */
+
+/* Letter float-in with bounce */
+@keyframes letterFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.75);
+    filter: blur(4px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.06);
+    filter: blur(0);
+  }
+  80% {
+    transform: translateY(3px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Title block zoom-in (phase 2) */
+@keyframes zoomIn {
+  from {
+    transform: scale(0.95);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
+/* Shimmer sweep across text */
+@keyframes shimmerSweep {
+  0% {
+    left: -120%;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    left: 130%;
+    opacity: 0;
+  }
+}
+
+/* Pulse glow on title — gold edition */
+@keyframes pulseGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 16px #ffd700) drop-shadow(0 0 40px #ffb300);
+  }
+  50% {
+    filter: drop-shadow(0 0 8px #ffd700) drop-shadow(0 0 20px #ffe066);
+  }
+}
+
+/* Question reveal */
+@keyframes questionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Popup bounce */
+@keyframes popBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  70% {
+    transform: scale(0.94);
+  }
+  85% {
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Overlay fade */
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Confetti float */
+@keyframes confettiFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* No button reveal */
+@keyframes noButtonReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ─── Layout ─────────────────────────────────────────────────────────────────── */
+
+.app-root {
+  min-height: 100vh;
+  width: 100vw;
+  background: radial-gradient(
+      ellipse 80% 60% at 50% 40%,
+      #1a0535 0%,
+      transparent 70%
+    ), linear-gradient(180deg, #04020e 0%, #07021a 50%, #0a0320 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+      ellipse 60% 40% at 50% 50%,
+      rgba(176, 111, 255, 0.08) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 30% at 20% 80%,
+      rgba(53, 215, 255, 0.05) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 40% 30% at 80% 20%,
+      rgba(255, 79, 216, 0.06) 0%,
+      transparent 60%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  padding: 2rem 1.5rem 5rem;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* ─── Title block ────────────────────────────────────────────────────────────── */
+
+.title-block {
+  position: relative;
+  display: inline-block;
+}
+
+.title-block.zoom-in {
+  animation: zoomIn 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.birthday-title {
+  font-size: clamp(1.8rem, 5.5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  margin: 0;
+  padding: 0 0.25em;
+  animation: pulseGlow 3.5s ease-in-out infinite;
+}
+
+/* Individual letter — gold gradient text */
+.letter {
+  display: inline-block;
+  opacity: 0;
+  animation: letterFloat 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  background: linear-gradient(
+    135deg,
+    #ffe066 0%,
+    #ffd700 30%,
+    #ffb300 60%,
+    #ffe066 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Shimmer overlay on the title block */
+.shimmer-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 0.25em;
+}
+
+.shimmer-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -120%;
+  width: 60%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 80%
+  );
+  animation: shimmerSweep 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* ─── Question section ───────────────────────────────────────────────────────── */
+
+.question-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  animation: questionReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.question-text {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 700;
+  color: rgba(220, 195, 255, 0.93);
+  margin: 0;
+  text-shadow: 0 0 24px rgba(176, 111, 255, 0.4);
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────────────────── */
+
+.btn-yes {
+  min-width: 160px;
+  height: 56px;
+  padding: 0 2rem;
+  border-radius: 9999px;
+  border: none;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff4fd8, #c800a4 55%, #7a3cff);
+  box-shadow: 0 0 20px rgba(255, 79, 216, 0.6), 0 0 50px
+    rgba(255, 79, 216, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s
+    ease;
+  font-family: inherit;
+}
+
+.btn-yes:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 32px rgba(255, 79, 216, 0.9), 0 0 70px
+    rgba(255, 79, 216, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-yes:active {
+  transform: scale(0.96);
+}
+
+.btn-no {
+  min-width: clamp(140px, 25vw, 190px);
+  height: 52px;
+  padding: 0 1.5rem;
+  border-radius: 9999px;
+  border: 2px solid #35d7ff;
+  font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #35d7ff;
+  cursor: pointer;
+  background: rgba(53, 215, 255, 0.04);
+  box-shadow: 0 0 14px rgba(53, 215, 255, 0.45), inset 0 0 12px
+    rgba(53, 215, 255, 0.07);
+  z-index: 10;
+  font-family: inherit;
+  /* smooth escape */
+  transition: top 0.5s cubic-bezier(0.25, 1, 0.5, 1), left 0.5s
+    cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.2s ease;
+  animation: noButtonReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.btn-no:hover {
+  box-shadow: 0 0 28px rgba(53, 215, 255, 0.8), inset 0 0 18px
+    rgba(53, 215, 255, 0.15);
+}
+
+.btn-popup-close {
+  min-width: 160px;
+  height: 48px;
+  font-size: 0.95rem;
+}
+
+/* ─── Popup ──────────────────────────────────────────────────────────────────── */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(4, 2, 14, 0.8);
+  backdrop-filter: blur(6px);
+  animation: overlayFadeIn 0.35s ease forwards;
+}
+
+.popup-card {
+  background: rgba(10, 5, 30, 0.92);
+  backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 79, 216, 0.35);
+  border-radius: 2rem;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: min(560px, 90vw);
+  width: 100%;
+  box-shadow: 0 0 60px rgba(255, 79, 216, 0.3), 0 0 120px
+    rgba(122, 60, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: popBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.popup-confetti {
+  display: flex;
+  gap: 0.5rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.confetti-emoji {
+  display: inline-block;
+  animation: confettiFloat 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.popup-text {
+  font-size: clamp(1.4rem, 4.5vw, 2.2rem);
+  font-weight: 900;
+  margin: 0;
+  line-height: 1.3;
+  text-align: center;
+  background: linear-gradient(135deg, #ff4fd8 0%, #b06fff 50%, #35d7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 20px rgba(255, 79, 216, 0.6));
+}
+
+.popup-hint {
+  color: rgba(200, 180, 255, 0.5);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────────── */
+
+.site-footer {
+  position: fixed;
+  bottom: 1rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  color: rgba(150, 120, 200, 0.45);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.footer-link {
+  color: rgba(180, 140, 255, 0.65);
+  text-decoration: none;
+  pointer-events: all;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: rgba(255, 79, 216, 0.9);
+}
